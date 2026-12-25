@@ -1,11 +1,11 @@
 import pandas as pd
 import pytest
 
-DATA_PATH = "data/SAML-D.csv"   #check again with parquet files to see if nothign is damaged
+DATA_PATH = "data/saml_d.parquet"   
 
 @pytest.fixture(scope="module")
 def df():
-    return pd.read_csv(DATA_PATH)       #change to read_parquet later
+    return pd.read_parquet(DATA_PATH)       
 
 def test_row_count(df):
     assert len(df) == 9504852
