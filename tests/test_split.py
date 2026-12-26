@@ -1,6 +1,6 @@
 import pandas as pd
 import pytest
-from src.split_data import split_by_time
+from split_data import split_by_time
 
 @pytest.fixture(scope="module")
 def payments():

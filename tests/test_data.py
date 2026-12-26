@@ -1,7 +1,13 @@
 import pandas as pd
 import pytest
+from pathlib import Path
 
-DATA_PATH = "data/saml_d.parquet"   
+DATA_PATH = "data/saml_d.parquet"  
+
+pytestmark = pytest.mark.skipif(
+    not Path(DATA_PATH).exists(),
+    reason="The full SAML-D file is not on this machine",
+)
 
 @pytest.fixture(scope="module")
 def df():
